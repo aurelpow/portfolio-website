@@ -56,7 +56,7 @@ Files in the repo:
 - `script/run_all.sh` — orchestrator; auto-computes yesterday’s DATE if not provided and triggers the job.
 - `requirements.txt` — Python dependencies (e.g., `google-cloud-bigquery`, `pandas`).
 
-You can find the complete code and setup instructions in my project page [here](https://aurelpow.github.io/portofolio-website/projects/nba-ml-pipeline/). 
+You can find the complete code and setup instructions in my project page [here]({{ '/projects/nba-ml-pipeline/' | relative_url }}). 
 You have a link to the GitHub repo and a detailed README.
 
 --- 
