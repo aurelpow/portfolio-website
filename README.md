@@ -2,7 +2,7 @@
 
 Personal portfolio and blog built with [Jekyll](https://jekyllrb.com/) and hosted on [GitHub Pages](https://pages.github.com/).
 
-**Live site:** https://aurelpow.github.io/portofolio-website
+**Live site:** https://aurelpow.github.io/portfolio-website
 
 ---
 

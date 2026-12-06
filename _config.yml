@@ -1,7 +1,7 @@
 title: "Aurélien Darracq"
 description: "Machine Learning Engineer building production ML systems, backed by deep data engineering experience across Spark, Python, and cloud platforms."
 # leave baseurl empty for user site; set to "/<repo-name>" if this is a project site
-baseurl: "/portofolio-website"
+baseurl: "/portfolio-website"
 url:  "https://aurelpow.github.io"
 
 # Google Analytics
