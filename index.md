@@ -4,63 +4,63 @@ title: Home
 ---
 
 <section class="hero reveal">
-  <img class="avatar" src="{{ '/assets/img/home/avatar.png' | relative_url }}" width="104" alt="Profile Picture">
-  <h1>Aurélien Darracq</h1>
-  <span class="hero-role" data-roles='["ML Engineer","Machine Learning Engineer","Google Cloud Professional ML Engineer"]'>ML Engineer</span>
+  <div class="hero-intro">
+    <img class="avatar" src="{{ '/assets/img/home/avatar.png' | relative_url }}" width="104" alt="Profile Picture">
+    <h1>Aurélien Darracq</h1>
+    <span class="hero-role" data-roles='["ML Engineer","Machine Learning Engineer","Google Cloud Professional ML Engineer"]'>ML Engineer</span>
 
-  <p class="hero-bio">I'm a machine learning engineer who builds reliable ML systems end to end: from feature data and training pipelines to production inference and monitoring. My data engineering background means models get the quality, scale, and reliability they need to create real impact.</p>
+    <p class="hero-bio">I'm a machine learning engineer who builds reliable ML systems end to end: from feature data and training pipelines to production inference and monitoring. My data engineering background means models get the quality, scale, and reliability they need to create real impact.</p>
+  </div>
 
-  <div class="hero-stats">
-    <div class="stat">
-      <span class="stat-number" data-target="{{ site.posts.size }}">0</span>
-      <span class="stat-label">Blog Posts</span>
+  <div class="hero-actions">
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number" data-target="{{ site.posts.size }}">0</span>
+        <span class="stat-label">Blog Posts</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" data-target="{{ site.projects.size }}">0</span>
+        <span class="stat-label">Projects</span>
+      </div>
     </div>
-    <div class="stat">
-      <span class="stat-number" data-target="{{ site.projects.size }}">0</span>
-      <span class="stat-label">Projects</span>
+
+    <div class="profile-social">
+      <a href="https://www.linkedin.com/in/aur%C3%A9lien-darracq/" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Linkedin_icon.svg" alt="LinkedIn Logo"> LinkedIn
+      </a>
+      <a href="https://github.com/aurelpow" target="_blank">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub Logo" style="filter:invert(1)"> GitHub
+      </a>
+      <a href="https://x.com/aureldata" target="_blank">
+        <img src="https://img.freepik.com/free-vector/new-2023-twitter-logo-x-icon-design_1017-45418.jpg?size=338&ext=jpg" alt="Twitter Logo"> Twitter
+      </a>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="mailto:darracq.aurelien@gmail.com">Contact Me</a>
     </div>
   </div>
 
-  <div class="profile-social">
-    <a href="https://www.linkedin.com/in/aur%C3%A9lien-darracq/" target="_blank">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Linkedin_icon.svg" alt="LinkedIn Logo"> LinkedIn
-    </a>
-    <a href="https://github.com/aurelpow" target="_blank">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub Logo" style="filter:invert(1)"> GitHub
-    </a>
-    <a href="https://x.com/aureldata" target="_blank">
-      <img src="https://img.freepik.com/free-vector/new-2023-twitter-logo-x-icon-design_1017-45418.jpg?size=338&ext=jpg" alt="Twitter Logo"> Twitter
-    </a>
-  </div>
-
-  <div class="hero-cta">
-    <a class="btn btn-primary" href="mailto:darracq.aurelien@gmail.com">Contact Me</a>
-  </div>
+  <svg class="venn" viewBox="35 20 460 425" role="img" aria-label="Venn diagram: data engineering, machine learning, and cloud overlap in production ML">
+    <circle class="venn-fill venn-f1" cx="195" cy="175" r="140"/>
+    <circle class="venn-fill venn-f2" cx="325" cy="175" r="140"/>
+    <circle class="venn-fill venn-f3" cx="260" cy="287" r="140"/>
+    <circle class="venn-circle venn-c1" cx="195" cy="175" r="140" pathLength="1"/>
+    <circle class="venn-circle venn-c2" cx="325" cy="175" r="140" pathLength="1"/>
+    <circle class="venn-circle venn-c3" cx="260" cy="287" r="140" pathLength="1"/>
+    <text class="venn-label" x="112" y="118">Data<tspan x="112" dy="19">Engineering</tspan></text>
+    <text class="venn-label" x="408" y="118">Machine<tspan x="408" dy="19">Learning</tspan></text>
+    <text class="venn-label" x="260" y="388">Cloud &amp;<tspan x="260" dy="19">DevOps</tspan></text>
+    <text class="venn-sub" x="260" y="112">Feature Pipelines</text>
+    <text class="venn-sub" x="165" y="298">Streaming</text>
+    <text class="venn-sub" x="355" y="298">MLOps</text>
+    <text class="venn-center" x="260" y="207">Production<tspan x="260" dy="19">ML</tspan></text>
+  </svg>
 </section>
 
 <section class="skills-panel reveal">
   <h2>What I Work With</h2>
-  <div class="skills-layout">
-
-    <div class="skills-venn">
-      <svg class="venn" viewBox="35 20 460 425" role="img" aria-label="Venn diagram: data engineering, machine learning, and cloud overlap in production ML">
-        <circle class="venn-fill venn-f1" cx="195" cy="175" r="140"/>
-        <circle class="venn-fill venn-f2" cx="325" cy="175" r="140"/>
-        <circle class="venn-fill venn-f3" cx="260" cy="287" r="140"/>
-        <circle class="venn-circle venn-c1" cx="195" cy="175" r="140" pathLength="1"/>
-        <circle class="venn-circle venn-c2" cx="325" cy="175" r="140" pathLength="1"/>
-        <circle class="venn-circle venn-c3" cx="260" cy="287" r="140" pathLength="1"/>
-        <text class="venn-label" x="112" y="118">Data<tspan x="112" dy="19">Engineering</tspan></text>
-        <text class="venn-label" x="408" y="118">Machine<tspan x="408" dy="19">Learning</tspan></text>
-        <text class="venn-label" x="260" y="388">Cloud &amp;<tspan x="260" dy="19">DevOps</tspan></text>
-        <text class="venn-sub" x="260" y="112">Feature Pipelines</text>
-        <text class="venn-sub" x="165" y="298">Streaming</text>
-        <text class="venn-sub" x="355" y="298">MLOps</text>
-        <text class="venn-center" x="260" y="207">Production<tspan x="260" dy="19">ML</tspan></text>
-      </svg>
-    </div>
-
-    <div class="skills-grid">
+  <div class="skills-grid">
 
     <div class="skills-group">
       <p class="skills-label">Languages</p>
@@ -123,8 +123,6 @@ title: Home
         <span class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="" style="filter:invert(1)">AWS</span>
       </div>
     </div>
-
-  </div>
 
   </div>
   <p class="skills-secondary">also: Jira</p>

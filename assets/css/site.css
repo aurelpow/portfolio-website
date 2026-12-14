@@ -238,10 +238,28 @@ nav ul li a.active{ color: var(--accent); border-bottom-color: var(--accent); }
 /* =========================================================
    Homepage hero
    ========================================================= */
-/* Hero — full-width intro, not a sidebar card */
 .hero{
-  max-width: var(--maxw-page);
+  max-width: 1240px;
   margin: 40px auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-areas: "intro diagram" "actions diagram";
+  column-gap: clamp(32px, 5vw, 80px);
+}
+.hero-intro{ grid-area: intro; }
+.hero-actions{ grid-area: actions; }
+.hero .venn{
+  grid-area: diagram;
+  place-self: start center;
+  width: 100%;
+  max-width: 500px;
+}
+@media (max-width: 800px){
+  .hero{
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "actions" "diagram";
+  }
+  .hero .venn{ max-width: 420px; margin-top: 24px; }
 }
 .hero .avatar{
   width: 104px; height: 104px; border-radius: 50% !important;
@@ -336,20 +354,7 @@ nav ul li a.active{ color: var(--accent); border-bottom-color: var(--accent); }
   margin: 0 0 24px;
 }
 
-/* Two-column: Venn diagram left, skill groups right */
-.skills-layout{
-  display: grid;
-  grid-template-columns: minmax(300px, 460px) minmax(0, 1fr);
-  gap: 24px 56px;
-  align-items: center;
-}
-@media (max-width: 900px){
-  .skills-layout{ grid-template-columns: 1fr; }
-  .skills-venn{ max-width: 420px; margin: 0 auto; }
-}
-
-/* Venn diagram — circles draw themselves in when scrolled into view */
-.skills-venn svg{ width: 100%; height: auto; overflow: visible; }
+/* Venn diagram */
 .venn-fill{ stroke: none; }
 .venn-f1{ fill: #22D3EE; fill-opacity: .05; }
 .venn-f2{ fill: #818CF8; fill-opacity: .05; }
@@ -359,14 +364,14 @@ nav ul li a.active{ color: var(--accent); border-bottom-color: var(--accent); }
 .venn-c2{ stroke: #818CF8; }
 .venn-c3{ stroke: #34D399; }
 
-.js .skills-panel .venn-circle{
+.js .hero .venn-circle{
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   transition: stroke-dashoffset 1.1s ease;
 }
-.js .skills-panel .venn-c2{ transition-delay: .2s; }
-.js .skills-panel .venn-c3{ transition-delay: .4s; }
-.js .skills-panel.is-visible .venn-circle{ stroke-dashoffset: 0; }
+.js .hero .venn-c2{ transition-delay: .2s; }
+.js .hero .venn-c3{ transition-delay: .4s; }
+.js .hero.is-visible .venn-circle{ stroke-dashoffset: 0; }
 
 .venn text{
   font-family: inherit;
@@ -384,12 +389,12 @@ nav ul li a.active{ color: var(--accent); border-bottom-color: var(--accent); }
 @keyframes venn-pulse{ 0%,100%{ opacity: .65; } 50%{ opacity: 1; } }
 /* Pulse only once revealed — an always-on animation would override the fade-in */
 :root:not(.js) .venn .venn-center,
-.skills-panel.is-visible .venn .venn-center{
+.hero.is-visible .venn .venn-center{
   animation: venn-pulse 2.4s ease-in-out 1.6s infinite;
 }
 
-.js .skills-panel .venn text{ opacity: 0; transition: opacity .6s ease .8s; }
-.js .skills-panel.is-visible .venn text{ opacity: 1; }
+.js .hero .venn text{ opacity: 0; transition: opacity .6s ease .8s; }
+.js .hero.is-visible .venn text{ opacity: 1; }
 
 .skills-grid{
   display: grid;
