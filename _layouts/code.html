@@ -1,0 +1,75 @@
+---
+layout: default
+---
+
+{%- comment -%}
+A page that shows one source file with Copy and Download buttons.
+Front matter: title, summary, file (the file name), download (its path under
+assets/), and post_slug (the slug of the post it belongs to). The page body is
+the code itself, pulled in with include_relative so it never drifts from the
+file people download.
+{%- endcomment -%}
+{%- assign related = site.posts | where: "slug", page.post_slug | first -%}
+
+<div class="code-page">
+  <header class="post-header card">
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if related %}
+      <div class="post-meta project-meta">
+        <span>From the post <a href="{{ related.url | relative_url }}">{{ related.title }}</a></span>
+      </div>
+    {% endif %}
+    {% if page.summary %}
+      <p class="post-summary project-summary">{{ page.summary }}</p>
+    {% endif %}
+  </header>
+
+  <section class="post-content code-file">
+    <div class="code-file-bar">
+      <span class="code-file-name">{{ page.file }}</span>
+      <div class="code-file-actions">
+        <button type="button" class="btn btn-primary" data-copy-code hidden>Copy</button>
+        <a class="btn btn-ghost" href="{{ page.download | relative_url }}" download="{{ page.file }}">Download</a>
+      </div>
+    </div>
+    {{ content }}
+  </section>
+</div>
+
+<script>
+(function () {
+  var button = document.querySelector('[data-copy-code]');
+  var code = document.querySelector('.code-file pre code');
+  if (!button || !code) return;
+  button.hidden = false;
+
+  function show(label) {
+    button.textContent = label;
+    setTimeout(function () { button.textContent = 'Copy'; }, 2000);
+  }
+
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    show(ok ? 'Copied' : 'Copy failed');
+  }
+
+  button.addEventListener('click', function () {
+    // The code block adds one newline after the file's own final newline.
+    var text = code.textContent.replace(/\n+$/, '\n');
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { show('Copied'); }, function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  });
+})();
+</script>
