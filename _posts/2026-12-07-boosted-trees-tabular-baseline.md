@@ -3,6 +3,10 @@ layout: post
 title: "Why Boosted Trees Are Still the Baseline to Beat on Tabular Data"
 date: 2026-12-07
 summary: "How boosted trees learn, why they are still the model to beat on tabular data, and how to train, test, ship, and debug an XGBoost model for a ticket router with a 10 ms budget."
+links:
+  - label: "View on LinkedIn"
+    url: "https://www.linkedin.com/posts/aurelien-darracq_boosted-trees-carousel-aurelien-darracq-ugcPost-7538304282677276672-J26V/"
+    kind: linkedin
 tags: [Machine Learning, XGBoost, Python, MLOps]
 ---
 > **Level:** Intermediate | **Stack:** Python, XGBoost, pandas, scikit-learn
@@ -85,7 +89,7 @@ Every split in an XGBoost tree has a default branch for missing values. During t
 
 There is a catch. When no training row is missing at a split, the default branch is not learned from anything. `channel` is never empty in the training data. The code below maps a channel it has never seen to missing, so those tickets follow defaults that have nothing to do with how they behave.
 
-I ran the code on synthetic tickets ([the generator]({{ '/assets/code/boosted-trees/make_tickets.py' | relative_url }})). In that data, breach risk rises faster with queue depth for email than for other channels. In October a new channel, WhatsApp, appears with the same breach rule as chat, phone, and web. The model scored WhatsApp tickets at 18.8% on average, close to email’s 19.3%. Only 7.2% of them breached.
+I ran the code on synthetic tickets ([the generator]({{ '/code/boosted-trees/make-tickets/' | relative_url }})). In that data, breach risk rises faster with queue depth for email than for other channels. In October a new channel, WhatsApp, appears with the same breach rule as chat, phone, and web. The model scored WhatsApp tickets at 18.8% on average, close to email’s 19.3%. Only 7.2% of them breached.
 
 Until you have labeled data to retrain on, check the raw channel at serving time and send unknown channels to a fallback, such as the team’s existing review queue. Alert on their share of traffic.
 

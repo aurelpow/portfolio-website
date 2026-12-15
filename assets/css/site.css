@@ -861,6 +861,28 @@ nav ul li a.active{ color: var(--accent); border-bottom-color: var(--accent); }
 .highlight .err { color: #fecaca; background: rgba(239,68,68,.12); padding: 0 2px; border-radius: 3px; }
 
 /* =========================================================
+   Code page: one source file with Copy and Download buttons
+   ========================================================= */
+.code-page{ max-width: var(--maxw); margin: 0 auto; padding: 0 16px; min-width: 0; }
+.code-file{ padding: 0; }
+.code-file-bar{
+  margin: 1rem 0 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 8px 8px 8px 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border); border-bottom: none;
+  border-radius: 8px 8px 0 0;
+}
+.code-file-name{
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: .9rem; color: var(--text-muted);
+}
+.code-file-actions{ display: flex; gap: 8px; }
+.code-file-actions .btn{ padding: 6px 14px; font-size: .9rem; justify-content: center; }
+button.btn{ font-family: inherit; cursor: pointer; }
+.code-file pre{ max-width: none; margin-top: 0; border-radius: 0 0 8px 8px; }
+
+/* =========================================================
    Footer
    ========================================================= */
 .site-footer{
